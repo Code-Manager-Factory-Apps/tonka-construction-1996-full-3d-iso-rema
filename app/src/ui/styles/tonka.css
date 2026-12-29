@@ -1,0 +1,760 @@
+/* ==========================================================================
+   TONKA CONSTRUCTION 1996 — Industrial Riveted-Steel UI System
+   Authentic yellow-and-black beveled steel plates, hex rivets, hazard
+   stripes, red-plate Tonka + black slab CONSTRUCTION wordmark, responsive
+   desktop (1280x800) & mobile (390x844) layouts, safe-area insets & print.
+   ========================================================================== */
+
+:root {
+  --tonka-yellow: #f5b800;
+  --tonka-yellow-hi: #ffd84d;
+  --tonka-yellow-lo: #b88200;
+  --tonka-red: #d91e18;
+  --tonka-red-hi: #ff443d;
+  --tonka-red-lo: #8b0e0a;
+  --tonka-steel: #3a4048;
+  --tonka-steel-hi: #59626e;
+  --tonka-steel-lo: #1d2126;
+  --tonka-black: #111317;
+  --tonka-ink: #f7f4eb;
+  --tonka-green: #22a84a;
+  --tonka-green-hi: #3dd368;
+  --tonka-green-lo: #13692c;
+
+  --font-display: "Impact", "Arial Black", "Trebuchet MS", system-ui, sans-serif;
+  --font-ui: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--tonka-black);
+  color: var(--tonka-ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* ---------- Beveled Industrial Plates & Hex Rivets ---------- */
+
+.tonka-plate {
+  position: relative;
+  background: linear-gradient(180deg, var(--tonka-steel-hi) 0%, var(--tonka-steel) 18%, #2b3036 84%, var(--tonka-steel-lo) 100%);
+  border: 2px solid var(--tonka-black);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.55),
+    0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.tonka-plate-yellow {
+  position: relative;
+  background: linear-gradient(180deg, var(--tonka-yellow-hi) 0%, var(--tonka-yellow) 22%, #de9f00 84%, var(--tonka-yellow-lo) 100%);
+  color: var(--tonka-black);
+  border: 2px solid var(--tonka-black);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 0 rgba(120, 76, 0, 0.65),
+    0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.tonka-rivets::before,
+.tonka-rivets::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 7px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 4px 3.5px, #cbd2d9 0, #68727e 2.4px, #14171a 3.4px, transparent 3.8px),
+    radial-gradient(circle at calc(100% - 4px) 3.5px, #cbd2d9 0, #68727e 2.4px, #14171a 3.4px, transparent 3.8px);
+}
+
+.tonka-rivets::before {
+  top: 5px;
+}
+
+.tonka-rivets::after {
+  bottom: 5px;
+}
+
+.tonka-hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--tonka-yellow) 0,
+    var(--tonka-yellow) 12px,
+    var(--tonka-black) 12px,
+    var(--tonka-black) 24px
+  );
+}
+
+.tonka-hazard-slim {
+  height: 8px;
+  border-top: 2px solid var(--tonka-black);
+  border-bottom: 2px solid var(--tonka-black);
+}
+
+/* ---------- Authentic 1996 Red-Plate Tonka + Black Slab Wordmark ---------- */
+
+.tonka-logo-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+}
+
+.tonka-red-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 22px;
+  background: linear-gradient(180deg, var(--tonka-red-hi) 0%, var(--tonka-red) 28%, var(--tonka-red-lo) 100%);
+  border: 3px solid var(--tonka-black);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.45),
+    0 4px 0 var(--tonka-black);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.2vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-shadow: 0 3px 0 #5b0805;
+}
+
+.tonka-construction-slab {
+  display: inline-block;
+  padding: 5px 18px;
+  background: linear-gradient(180deg, #2b3038 0%, var(--tonka-black) 100%);
+  border: 2px solid var(--tonka-yellow);
+  border-radius: 4px;
+  color: var(--tonka-yellow);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.8vw, 1.75rem);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 1.05;
+  text-shadow: 0 2px 0 #000000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+}
+
+/* ---------- Tactile Industrial Buttons (>=44px touch targets) ---------- */
+
+.tonka-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--tonka-black);
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 80ms ease, filter 120ms ease, box-shadow 80ms ease;
+}
+
+.tonka-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.tonka-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.tonka-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tonka-btn-yellow {
+  background: linear-gradient(180deg, var(--tonka-yellow-hi) 0%, var(--tonka-yellow) 30%, var(--tonka-yellow-lo) 100%);
+  color: var(--tonka-black);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 3px 0 var(--tonka-black);
+}
+
+.tonka-btn-dark {
+  background: linear-gradient(180deg, #4b525c 0%, var(--tonka-steel) 35%, var(--tonka-steel-lo) 100%);
+  color: var(--tonka-ink);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2), 0 3px 0 var(--tonka-black);
+}
+
+.tonka-btn-red {
+  background: linear-gradient(180deg, var(--tonka-red-hi) 0%, var(--tonka-red) 35%, var(--tonka-red-lo) 100%);
+  color: #ffffff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 3px 0 var(--tonka-black);
+}
+
+.tonka-btn-green {
+  background: linear-gradient(180deg, var(--tonka-green-hi) 0%, var(--tonka-green) 35%, var(--tonka-green-lo) 100%);
+  color: #ffffff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 3px 0 var(--tonka-black);
+}
+
+.tonka-btn-active {
+  box-shadow: 0 0 0 2px #ffffff, inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 3px 0 var(--tonka-black);
+  filter: brightness(1.08);
+}
+
+/* ---------- Title Overlay (Direct 3D Diorama Entry + 4-Player Punch-In) ---------- */
+
+.tonka-title-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(14px + var(--safe-top)) calc(14px + var(--safe-right)) calc(14px + var(--safe-bottom)) calc(14px + var(--safe-left));
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(17, 19, 23, 0.08) 35%, rgba(17, 19, 23, 0.68) 100%);
+}
+
+.tonka-title-top {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.tonka-title-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+}
+
+.tonka-title-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(17, 19, 23, 0.85);
+  border: 1px solid var(--tonka-yellow);
+  color: var(--tonka-yellow);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tonka-signin-card {
+  width: 100%;
+  max-width: 680px;
+  padding: 14px 16px 16px;
+  pointer-events: auto;
+}
+
+.tonka-signin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tonka-signin-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: var(--tonka-yellow);
+  text-transform: uppercase;
+}
+
+.tonka-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tonka-slot-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 8px 10px;
+  border: 2px solid var(--tonka-black);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #3c424b 0%, #24282e 100%);
+  color: var(--tonka-ink);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 120ms ease, transform 80ms ease;
+}
+
+.tonka-slot-btn.is-selected {
+  background: linear-gradient(180deg, var(--tonka-yellow-hi) 0%, var(--tonka-yellow) 100%);
+  color: var(--tonka-black);
+  border-color: #ffffff;
+}
+
+.tonka-slot-num {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+.tonka-slot-name {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.tonka-slot-meta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.tonka-signin-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tonka-name-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--tonka-black);
+  border-radius: 6px;
+  background: #14171c;
+  color: var(--tonka-yellow-hi);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tonka-name-input:focus {
+  outline: 2px solid var(--tonka-yellow);
+}
+
+/* ---------- Game HUD ---------- */
+
+.tonka-hud-root {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tonka-hud-top {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  margin: calc(8px + var(--safe-top)) calc(10px + var(--safe-right)) 0 calc(10px + var(--safe-left));
+  padding: 6px 10px;
+}
+
+.tonka-hud-nav-group,
+.tonka-hud-utility-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tonka-hud-center {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0 6px;
+}
+
+.tonka-hud-scene-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.tonka-hud-scene-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--tonka-yellow);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tonka-hud-objective {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tonka-ink);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.tonka-progress-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tonka-pip {
+  width: 12px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1px solid var(--tonka-black);
+  background: #1a1e24;
+}
+
+.tonka-pip.is-done {
+  background: var(--tonka-green-hi);
+}
+
+.tonka-pip.is-current {
+  background: var(--tonka-yellow);
+}
+
+/* ---------- Bottom Dock & Garage Bar ---------- */
+
+.tonka-hud-bottom-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 0 calc(10px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(10px + var(--safe-left));
+}
+
+.tonka-helper-banner {
+  pointer-events: auto;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(17, 19, 23, 0.88);
+  border: 1.5px solid var(--tonka-yellow);
+  color: var(--tonka-yellow-hi);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  max-width: min(92vw, 680px);
+}
+
+.tonka-truck-dock,
+.tonka-garage-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.tonka-dock-chip {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 0.76rem;
+}
+
+.tonka-paint-swatch {
+  width: 30px;
+  height: 30px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 6px;
+  border: 2px solid var(--tonka-black);
+  cursor: pointer;
+}
+
+/* ---------- Mobile Virtual Thumbstick & Tactile Controls ---------- */
+
+.tonka-mobile-controls {
+  display: none;
+  pointer-events: none;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.tonka-thumbstick-zone {
+  pointer-events: auto;
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(58, 64, 72, 0.65) 0%, rgba(17, 19, 23, 0.82) 100%);
+  border: 3px solid var(--tonka-yellow);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.5);
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tonka-thumbstick-knob {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--tonka-yellow-hi) 0%, var(--tonka-yellow) 55%, var(--tonka-yellow-lo) 100%);
+  border: 2px solid var(--tonka-black);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.tonka-action-cluster {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 6px;
+  align-items: end;
+}
+
+.tonka-tactile-btn {
+  min-width: 56px;
+  min-height: 48px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+}
+
+.tonka-tactile-work {
+  grid-column: span 2;
+  min-height: 52px;
+  font-size: 0.92rem;
+}
+
+/* ---------- Help Modal (Boards 51-59) ---------- */
+
+.tonka-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(12px + var(--safe-top)) calc(12px + var(--safe-right)) calc(12px + var(--safe-bottom)) calc(12px + var(--safe-left));
+  background: rgba(10, 12, 15, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.tonka-help-board {
+  width: 100%;
+  max-width: 820px;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tonka-help-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--tonka-black);
+  color: var(--tonka-yellow);
+}
+
+.tonka-help-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tonka-help-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  overflow-x: auto;
+  background: #23272d;
+  border-bottom: 2px solid var(--tonka-black);
+}
+
+.tonka-help-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.tonka-help-card {
+  padding: 12px;
+  background: linear-gradient(180deg, #2d323a 0%, #1d2127 100%);
+  border: 2px solid var(--tonka-black);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.tonka-help-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--tonka-yellow);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tonka-help-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--tonka-ink);
+}
+
+.tonka-help-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #1a1d22;
+  border-top: 2px solid var(--tonka-black);
+  font-size: 0.78rem;
+  color: #cfd5dd;
+}
+
+/* ---------- Responsive Breakpoints (390x844 Mobile & Tablet) ---------- */
+
+@media (max-width: 900px), (pointer: coarse) {
+  .tonka-mobile-controls {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .tonka-slot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tonka-signin-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tonka-hud-top {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .tonka-hud-nav-group,
+  .tonka-hud-utility-group {
+    justify-content: space-between;
+  }
+
+  .tonka-hud-center {
+    order: -1;
+    padding: 0;
+  }
+
+  .tonka-hud-utility-group .tonka-btn {
+    padding: 6px 8px;
+    font-size: 0.74rem;
+  }
+
+  .tonka-help-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tonka-helper-banner {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+  }
+
+  .tonka-thumbstick-zone {
+    width: 96px;
+    height: 96px;
+  }
+
+  .tonka-thumbstick-knob {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* ---------- Print Styles (Time Card & Master Builder Certificates) ---------- */
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto;
+    overflow: visible;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .tonka-hud-root,
+  .tonka-title-overlay,
+  .tonka-modal-backdrop,
+  .tonka-mobile-controls,
+  canvas {
+    display: none !important;
+  }
+
+  .tonka-printable {
+    display: block !important;
+    position: static !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
