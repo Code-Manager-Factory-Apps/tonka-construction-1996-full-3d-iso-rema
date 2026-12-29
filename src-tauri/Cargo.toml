@@ -1,0 +1,17 @@
+[package]
+name = "tonka-construction"
+version = "1.0.0"
+description = "Tonka Construction 1996 Remaster"
+authors = ["Tonka Construction"]
+edition = "2021"
+
+[lib]
+name = "tonka_construction_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2" }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
