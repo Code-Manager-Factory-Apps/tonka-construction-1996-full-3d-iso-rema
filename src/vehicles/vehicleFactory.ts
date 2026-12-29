@@ -37,7 +37,7 @@ function parsePaint(value: string | number | undefined): number | undefined {
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
-function addGarageParts(group: THREE.Group, rig: FleetRigParts, materials: ReturnType<typeof makeMaterials>): void {
+function addGarageParts(_group: THREE.Group, rig: FleetRigParts, materials: ReturnType<typeof makeMaterials>): void {
   const bumper = new THREE.Group(); bumper.name = "detachable-bumper";
   box(bumper, [1.8, 0.18, 0.2], [0, 0.62, 1.78], materials.metal);
   rig.group.add(bumper);

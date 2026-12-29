@@ -486,6 +486,45 @@ export class GarageScene implements SceneController {
     this.switchBay(map[vehicleId] ?? "monster_truck");
   }
 
+  public handleHudAction(action: { type: string; bay?: GarageBayId; colorHex?: string }): void {
+    switch (action.type) {
+      case "select_bay":
+        if (action.bay) this.switchBay(action.bay);
+        break;
+      case "attach_part": {
+        this.selectStation("attach_parts");
+        const nextPart = this.interactiveTargets.find((t) => t.kind === "part");
+        if (nextPart) this.attachPart(nextPart.value);
+        else this.attachPart("bumper");
+        break;
+      }
+      case "tighten_bolt": {
+        this.selectStation("tighten_bolts");
+        const nextBolt = this.interactiveTargets.find((t) => t.kind === "bolt");
+        if (nextBolt) this.tightenBolt(nextBolt.value);
+        else this.tightenBolt("bumper");
+        break;
+      }
+      case "spray_paint":
+        this.selectStation("spray_paint");
+        if (action.colorHex) this.applyPaintColor(action.colorHex);
+        break;
+      case "foam_wash":
+        this.selectStation("foam_wash");
+        this.applyFoamWash();
+        break;
+      case "toggle_cab":
+        this.onCameraModeChange(this.cameraMode === "cab" ? "overview" : "cab");
+        break;
+      case "honk":
+        this.triggerHorn();
+        break;
+      case "rev":
+        this.triggerEngineRev();
+        break;
+    }
+  }
+
   public onCameraModeChange(mode: CameraMode): void {
     this.cameraMode = mode;
     if (mode === "cab") {

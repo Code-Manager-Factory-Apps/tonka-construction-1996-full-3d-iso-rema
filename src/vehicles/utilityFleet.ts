@@ -121,7 +121,7 @@ function makeTow(group: THREE.Group, m: ReturnType<typeof makeMaterials>, parts:
   };
 }
 
-function makeCrane(group: THREE.Group, m: ReturnType<typeof makeMaterials>, parts: Record<string, THREE.Object3D>): () => void {
+function makeCrane(group: THREE.Group, m: ReturnType<typeof makeMaterials>, parts: Record<string, THREE.Object3D>): (dt: number) => void {
   const turntable = new THREE.Group(); turntable.position.set(0, 1.3, -0.12); group.add(turntable);
   cylinder(turntable, 0.72, 0.82, 0.2, [0, 0, 0], m.metal);
   box(turntable, [0.8, 0.48, 0.92], [0, 0.32, 0], m.paint);
@@ -143,7 +143,7 @@ function makeCrane(group: THREE.Group, m: ReturnType<typeof makeMaterials>, part
   stone.name = "stone-block-load"; stone.visible = false;
   load.visible = false;
   parts.turntable = turntable; parts.jib = jib; parts.trolley = trolley; parts.hook = hook; parts.load = load;
-  return (dt) => { turntable.rotation.y += dt * 0.22; trolley.position.z = -2.1 - 0.75 * (0.5 + 0.5 * Math.sin(performance.now() * 0.0007)); };
+  return (dt: number) => { turntable.rotation.y += dt * 0.22; trolley.position.z = -2.1 - 0.75 * (0.5 + 0.5 * Math.sin(performance.now() * 0.0007)); };
 }
 
 function makeGrader(group: THREE.Group, m: ReturnType<typeof makeMaterials>, parts: Record<string, THREE.Object3D>): () => void {
@@ -213,7 +213,7 @@ export function createUtilityFleetRig(id: VehicleId, rig: FleetRigParts, materia
   let work: (state: VehicleActionState) => void;
   switch (id) {
     case "tow_truck": work = makeTow(rig.group, materials, rig.parts); break;
-    case "mobile_crane": { const animate = makeCrane(rig.group, materials, rig.parts); work = () => animate(0); break; }
+    case "mobile_crane": { const animate = makeCrane(rig.group, materials, rig.parts); work = () => animate(1 / 60); break; }
     case "road_grader": { const animate = makeGrader(rig.group, materials, rig.parts); work = () => animate(); break; }
     case "paver": { const animate = makePaver(rig.group, materials, rig.parts); work = () => animate(); break; }
     case "roller": { const animate = makeRoller(rig.group, materials, rig.parts, rig.wheels); work = () => animate(); break; }

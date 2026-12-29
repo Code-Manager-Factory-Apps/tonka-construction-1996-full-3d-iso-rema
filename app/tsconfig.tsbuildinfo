@@ -1,1 +1,0 @@
-{"root":["./src/main.tsx","./src/vite-env.d.ts","./src/audio/AudioEngine.ts","./src/audio/soundMap.ts","./src/data/iso96Loader.ts","./src/data/siteCatalog.ts","./src/types/game.ts","./src/types/iso96.ts"],"version":"5.9.3"}

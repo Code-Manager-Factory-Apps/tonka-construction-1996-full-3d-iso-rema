@@ -18,6 +18,8 @@ export class InputController {
   private joystickPointer: number | null = null;
   private joystickX = 0;
   private joystickY = 0;
+  private extForward = 0;
+  private extTurn = 0;
   private readonly buttons = new Map<string, HTMLButtonElement>();
   private readonly joystick: HTMLDivElement;
   private readonly knob: HTMLDivElement;
@@ -47,7 +49,7 @@ export class InputController {
     this.joystick.addEventListener("pointerup", this.joystickUp);
     this.joystick.addEventListener("pointercancel", this.joystickUp);
     this.makeButton("WORK", "work"); this.makeButton("HORN", "horn"); this.makeButton("CAM", "camera"); this.makeButton("MAP", "escape");
-    this.setTouchVisible(matchMedia("(pointer: coarse)").matches);
+    this.setTouchVisible(false);
   }
 
   /** Returns a frame snapshot and clears one-shot action edges. */
@@ -56,8 +58,8 @@ export class InputController {
     const right = this.keys.has("d") || this.keys.has("arrowright");
     const up = this.keys.has("w") || this.keys.has("arrowup");
     const down = this.keys.has("s") || this.keys.has("arrowdown");
-    this.state.turn = this.deadZone((left ? 1 : 0) - (right ? 1 : 0) - this.joystickX);
-    this.state.forward = this.deadZone((up ? 1 : 0) - (down ? 1 : 0) - this.joystickY);
+    this.state.turn = this.deadZone((left ? 1 : 0) - (right ? 1 : 0) - this.joystickX + this.extTurn);
+    this.state.forward = this.deadZone((up ? 1 : 0) - (down ? 1 : 0) - this.joystickY + this.extForward);
     this.state.work = this.workDown;
     const result = { ...this.state, waypoint: this.state.waypoint ? { ...this.state.waypoint } : null };
     this.state.workJustPressed = false; this.state.hornJustPressed = false; this.state.cameraToggleJustPressed = false;
@@ -65,6 +67,9 @@ export class InputController {
   }
 
   setWaypoint(point: { x: number; y: number; z: number } | null): void { this.state.waypoint = point; }
+  setExternalMove(forward: number, turn: number): void { this.extForward = Math.max(-1, Math.min(1, forward)); this.extTurn = Math.max(-1, Math.min(1, turn)); }
+  setExternalWork(down: boolean): void { if (down && !this.workDown) this.state.workJustPressed = true; this.workDown = down; }
+  triggerHorn(): void { this.state.hornJustPressed = true; }
   setTouchVisible(visible: boolean): void {
     this.joystick.style.display = visible ? "block" : "none";
     for (const button of this.buttons.values()) button.style.display = visible ? "block" : "none";

@@ -4,28 +4,31 @@
   "version": "1.0.0",
   "identifier": "com.tonka.construction1996",
   "build": {
-    "beforeDevCommand": "npm --prefix ../app run dev",
+    "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "npm --prefix ../app run build",
-    "frontendDist": "../app/dist"
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
   },
   "app": {
     "security": {
       "csp": "default-src 'self'; img-src 'self' asset: http://asset.localhost data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src ipc: http://ipc.localhost; font-src 'self' data:; media-src 'self' blob: data:"
     },
-    "windows": [{
-      "title": "Tonka Construction 1996",
-      "width": 1280,
-      "height": 800,
-      "minWidth": 390,
-      "minHeight": 640,
-      "resizable": true
-    }
+    "windows": [
+      {
+        "title": "Tonka Construction 1996",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 390,
+        "minHeight": 640,
+        "resizable": true
+      }
     ]
   },
   "bundle": {
     "active": true,
     "targets": "all",
-    "icon": ["icons/icon.png"]
+    "icon": [
+      "icons/icon.png"
+    ]
   }
 }
